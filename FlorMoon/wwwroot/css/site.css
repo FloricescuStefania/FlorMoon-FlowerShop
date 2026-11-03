@@ -593,3 +593,173 @@ footer {
     color: var(--dark);
     font-weight: 500;
 }
+
+/*v ====================== Profile Page =========================== */
+.profile-page {
+    background: #f5f2eb;
+    min-height: 100vh;
+    padding: 3rem 1rem;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+/* ----- SIDE BAR -----*/
+.profile-sidebar {
+    text-align: center;
+}
+
+.profile-logo {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+    line-height: 1;
+}
+
+.profile-name {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin-bottom: 0.15rem;
+}
+
+.profile-email {
+    font-size: 0.78rem;
+    color: #888;
+    margin-bottom: 1.5rem;
+}
+
+.profile-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.profile-nav-item a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: #333;
+}
+
+    .profile-nav-item a:hover {
+        background: rgba(0,0,0,0.05);
+    }
+
+.profile-nav-item.active a {
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.profile-nav-item a i {
+    font-size: 0.8rem;
+    width: 14px;
+    color: #555;
+}
+
+.profile-nav-item.logout a {
+    color: var(--rose);
+}
+
+    .profile-nav-item.logout a i {
+        color: var(--rose);
+    }
+
+/* Main card*/
+.account-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 2rem 1.75rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+
+.account-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin-bottom: 1.5rem;
+}
+
+/* ── Fields ── */
+.field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.field-full {
+    grid-column: 1 / -1;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.field-label {
+    font-size: 0.78rem;
+    color: #555;
+    font-weight: 400;
+}
+
+.field-input {
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid #d8d3cc;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    color: #1a1a1a;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+    width: 100%;
+}
+
+    .field-input:focus {
+        border-color: #4a5e3a;
+        box-shadow: 0 0 0 3px rgba(74, 94, 58, 0.1);
+    }
+
+.field-textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* ── Save button ── */
+.btn-save {
+    background-color: var(--deep-rose);
+    color: #fff;
+    border-radius: 50px;
+    padding: 0.6rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .btn-save:hover {
+        background-color: var(--mauve);
+        color: #fff;
+    }
+

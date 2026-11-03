@@ -1,0 +1,154 @@
+﻿@model FlorMoon.Models.User
+@{
+    ViewData["Title"] = "Profile";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/profile.css" />
+}
+
+<div class="profile-page">
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+            <div class="profile-avatar-container text-center mb-3 position-relative">
+                <img src="@(string.IsNullOrEmpty(Model.ProfilePicturePath) ? "/images/default-avatar.png" : Model.ProfilePicturePath)"
+                     class="rounded-circle img-thumbnail shadow-sm"
+                     alt="Profile Picture"
+                     id="profileAvatarPreview" />
+
+                <div class="profile-logo-mini">
+                    <i class="fas fa-seedling text-success"></i>
+                </div>
+            </div>
+
+            <div class="profile-name">
+                @{
+                    var displayName = "New User";
+                    if (!string.IsNullOrWhiteSpace(Model.FirstName) || !string.IsNullOrWhiteSpace(Model.LastName))
+                    {
+                        displayName = $"{Model.FirstName} {Model.LastName}";
+                    }
+                }
+                @displayName
+            </div>
+            <div class="profile-email">@Model.Email</div>
+
+            <ul class="profile-nav" id="profileTabs" role="tablist">
+                <li class="profile-nav-item active" role="presentation">
+                    <a href="#account-info" class="active" data-bs-toggle="tab" role="tab" aria-controls="account-info" aria-selected="true">
+                        <i class="fas fa-user"></i> Account Information
+                    </a>
+                </li>
+                <li class="profile-nav-item" role="presentation">
+                    <a href="#password-tab" data-bs-toggle="tab" role="tab" aria-controls="password-tab" aria-selected="false">
+                        <i class="fas fa-lock"></i> Change Password
+                    </a>
+                </li>
+                <li class="profile-nav-item logout">
+                    <form asp-controller="Profile" asp-action="Logout" method="post" id="logoutForm">
+                        @Html.AntiForgeryToken()
+                        <a href="javascript:void(0)" onclick="document.getElementById('logoutForm').submit()">
+                            <i class="fas fa-right-from-bracket"></i> Logout
+                        </a>
+                    </form>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="account-card tab-content">
+            @if (TempData["ProfileSuccess"] != null || TempData["PasswordSuccess"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
+                    <i class="fas fa-check-circle me-2"></i> @(TempData["ProfileSuccess"] ?? TempData["PasswordSuccess"])
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["ProfileError"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i> @TempData["ProfileError"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <!-- Tab 1: Account Info -->
+            <div class="tab-pane fade show active" id="account-info" role="tabpanel">
+                <h2 class="account-card-title">Account Information</h2>
+
+                <form asp-controller="Profile" asp-action="UpdateProfile" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="UserID" />
+                    <input type="hidden" asp-for="ProfilePicturePath" />
+                    <input type="hidden" asp-for="Password" />
+
+                    <div class="field-grid">
+                        <div class="field-group field-full mb-3">
+                            <label class="field-label fw-bold text-muted">Change Profile Picture</label>
+                            <input type="file" name="profilePicture" class="form-control" accept=".jpg,.jpeg,.png" id="avatarFileInput" />
+                            <div class="form-text small text-muted">Accepted formats: PNG, JPG, JPEG.</div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">Last name</label>
+                            <input asp-for="LastName" class="field-input" placeholder="Not set">
+                            <span asp-validation-for="LastName" class="text-danger small"></span>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">First name</label>
+                            <input asp-for="FirstName" class="field-input" placeholder="Not set">
+                            <span asp-validation-for="FirstName" class="text-danger small"></span>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Email</label>
+                            <input asp-for="Email" class="field-input" readonly>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Phone number</label>
+                            <input asp-for="PhoneNumber" class="field-input" placeholder="Not set (ex: 07xxxxxxxx)">
+                        </div>
+                        <div class="field-group field-full">
+                            <label class="field-label">Address</label>
+                            <textarea asp-for="Address" class="field-input" rows="3" placeholder="Not set (Street, Number, City...)"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-save">SAVE CHANGES</button>
+                </form>
+            </div>
+
+            <!-- Tab 2: Change Password -->
+            <div class="tab-pane fade" id="password-tab" role="tabpanel">
+                <h2 class="account-card-title">Change Password</h2>
+
+                <form asp-controller="Profile" asp-action="ChangePassword" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="userId" value="@Model.UserID" />
+
+                    <div class="field-grid">
+                        <div class="field-group field-full mb-3">
+                            <label class="field-label">Current Password</label>
+                            <input type="password" name="currentPassword" class="field-input" placeholder="Enter current password" required />
+                        </div>
+                        <div class="field-group mb-3">
+                            <label class="field-label">New Password</label>
+                            <input type="password" name="newPassword" class="field-input" placeholder="Enter new password" required />
+                        </div>
+                        <div class="field-group mb-3">
+                            <label class="field-label">Confirm New Password</label>
+                            <input type="password" name="confirmPassword" class="field-input" placeholder="Confirm new password" required />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-save mt-2">UPDATE PASSWORD</button>
+                </form>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/site.js"></script>
+}

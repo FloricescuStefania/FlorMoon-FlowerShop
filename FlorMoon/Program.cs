@@ -79,7 +79,6 @@ using (var scope = app.Services.CreateScope())
     var services = scope.ServiceProvider;
     try
     {
-        // Apelezi metoda direct din AppDbContext
         await FlorMoon.Data.AppDbContext.SeedRolesAndAdminAsync(services);
     }
     catch (Exception ex)

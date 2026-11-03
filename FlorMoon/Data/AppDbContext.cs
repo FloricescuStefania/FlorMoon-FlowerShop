@@ -14,6 +14,7 @@ namespace FlorMoon.Data
 
         public DbSet<Category> Categories{ get; set; }
         public DbSet<Product> Products{ get; set; }
+        public DbSet<User> Users { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -37,7 +38,7 @@ namespace FlorMoon.Data
             var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
             var userManager = serviceProvider.GetRequiredService<UserManager<IdentityUser>>();
 
-            // 1. Creare roluri
+            // 1. Creating roles
             string[] roleNames = { "Administrator", "User" };
             foreach (var roleName in roleNames)
             {
@@ -47,7 +48,7 @@ namespace FlorMoon.Data
                 }
             }
 
-            // 2. Creare Admin implicit
+            // 2. Create default admin
             string adminEmail = "admin@flormoon.com";
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
             if (adminUser == null)
