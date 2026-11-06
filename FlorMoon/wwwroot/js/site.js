@@ -1,4 +1,4 @@
-﻿ /* Increasing number of products */
+﻿/* Increasing number of products */
 document.addEventListener("DOMContentLoaded", function () {
     const qtyInput = document.getElementById('product-quantity');
     const hiddenQty = document.getElementById('hidden-quantity');
@@ -113,6 +113,21 @@ document.addEventListener("DOMContentLoaded", function () {
                     avatarPreview.setAttribute('src', e.target.result);
                 }
                 reader.readAsDataURL(file);
+            }
+        });
+    }
+});
+
+// --- PREVIEW PHOTO PRODUCT EDIT ---
+document.addEventListener("DOMContentLoaded", function () {
+    const imageFileInput = document.getElementById('imageFile');
+    const imagePreview = document.getElementById('imagePreview');
+
+    if (imageFileInput && imagePreview) {
+        imageFileInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (file) {
+                imagePreview.src = URL.createObjectURL(file);
             }
         });
     }

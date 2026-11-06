@@ -1,0 +1,50 @@
+﻿```cshtml
+@model FlorMoon.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="details-page">
+
+    <div class="details-container">
+
+        <h1>Product Details</h1>
+        <p class="details-subtitle">View your product information</p>
+
+        <hr />
+
+        <dl class="details-list">
+
+            <dt>Product Name</dt>
+            <dd>@Model.ProductName</dd>
+
+            <dt>Description</dt>
+            <dd>@Model.ProductDescription</dd>
+
+            <dt>Price</dt>
+            <dd>@Model.Price.ToString("C", new System.Globalization.CultureInfo("fr-FR"))</dd>
+
+            <dt>Image</dt>
+            <dd>@(Model.ImagePath ?? "No image available")</dd>
+
+            <dt>Category</dt>
+            <dd>@(Model.Categories?.CategoryName ?? "Uncategorized")</dd>
+
+        </dl>
+
+        <div class="details-buttons">
+
+            <a asp-action="Edit" asp-route-id="@Model.ProductID" class="details-edit-btn">
+                <i class="bi bi-pencil"></i> Edit Product
+            </a>
+
+            <a asp-action="Index" class="details-back-btn">
+                <i class="bi bi-arrow-left"></i> Back to Products
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

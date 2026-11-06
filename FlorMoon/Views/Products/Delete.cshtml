@@ -1,0 +1,55 @@
+﻿@model FlorMoon.Models.Product
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+
+<div class="row justify-content-center mt-5 pt-5">
+    <div class="col-md-8 col-lg-5">
+        <h1 class="text-center">Delete</h1>
+
+        <div>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-5">
+                    @Html.DisplayNameFor(model => model.ProductName)
+                </dt>
+                <dd class="col-sm-7">
+                    @Html.DisplayFor(model => model.ProductName)
+                </dd>
+                <dt class="col-sm-5">
+                    @Html.DisplayNameFor(model => model.ProductDescription)
+                </dt>
+                <dd class="col-sm-7">
+                    @Html.DisplayFor(model => model.ProductDescription)
+                </dd>
+                <dt class="col-sm-5">
+                    @Html.DisplayNameFor(model => model.Price)
+                </dt>
+                <dd class="col-sm-7">
+                    @Html.DisplayFor(model => model.Price)
+                </dd>
+                <dt class="col-sm-5">
+                    @Html.DisplayNameFor(model => model.ImagePath)
+                </dt>
+                <dd class="col-sm-7">
+                    @Html.DisplayFor(model => model.ImagePath)
+                </dd>
+                <dt class="col-sm-5">
+                    @Html.DisplayNameFor(model => model.Categories)
+                </dt>
+                <dd class="col-sm-7">
+                    @Html.DisplayFor(model => model.Categories.CategoryName)
+                </dd>
+            </dl>
+
+            <form asp-action="Delete" class="d-flex justify-content-center align-items-stretch gap-2">
+                <input type="hidden" asp-for="ProductID" />
+                <input type="submit" value="Delete" class="btn-delete-confirm" />
+                <a asp-action="Index" class="btn-back-list">Back to List</a>
+            </form>
+        </div>
+    </div>
+</div>
+

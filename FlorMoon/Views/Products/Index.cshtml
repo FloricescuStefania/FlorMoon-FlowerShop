@@ -1,0 +1,72 @@
+﻿@model IEnumerable<FlorMoon.Models.Product>
+
+@{
+    ViewData["Title"] = "Products Management";
+}
+
+<div class="products-page">
+
+    <div class="products-header">
+        <div>
+            <h1>Products Management</h1>
+        </div>
+
+        <a asp-action="Create" class="add-product-btn">
+            <i class="bi bi-plus-lg"></i> Add Product
+        </a>
+    </div>
+
+    <div class="products-container">
+
+        <table class="products-table">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>@item.ProductName</strong></td>
+                        <td>@item.ProductDescription</td>
+                        <td class="product-price">
+                            @item.Price.ToString("C", new System.Globalization.CultureInfo("fr-FR"))
+                        </td>
+                        <td>
+                            <span class="category-badge">
+                                @(item.Categories?.CategoryName ?? "Uncategorized")
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a asp-action="Details" asp-route-id="@item.ProductID" class="action-btn details-btn">
+                                    <i class="bi bi-eye"></i> Details
+                                </a>
+
+                                <a asp-action="Edit" asp-route-id="@item.ProductID" class="action-btn edit-btn">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+
+                                <a asp-action="Delete" asp-route-id="@item.ProductID" class="action-btn delete-btn">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        @if (!Model.Any())
+        {
+            <p class="empty-products">No products available.</p>
+        }
+
+    </div>
+</div>

@@ -84,7 +84,7 @@ using (var scope = app.Services.CreateScope())
     catch (Exception ex)
     {
         var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "A apărut o eroare la popularea bazei de date cu roluri și admin.");
+        logger.LogError(ex, "An error occurred while populating the database with roles and the admin.");
     }
 }
 app.Run();
