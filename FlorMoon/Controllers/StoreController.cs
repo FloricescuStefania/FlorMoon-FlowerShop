@@ -1,4 +1,5 @@
 ﻿using FlorMoon.Models;
+using FlorMoon.Services;
 using FlorMoon.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,24 +9,27 @@ namespace FlorMoon.Controllers
     {
         private readonly IProductService _productService;
         private readonly ICategoryService _categoryService;
+        private readonly IWishlistService _wishlistService;
+        private readonly IUserService _userService;
 
-        public StoreController(IProductService productService, ICategoryService categoryService)
+        public StoreController(IProductService productService,
+                              ICategoryService categoryService,
+                              IWishlistService wishlistService,
+                              IUserService userService)
         {
             _productService = productService;
             _categoryService = categoryService;
+            _wishlistService = wishlistService;
+            _userService = userService;
         }
 
         public IActionResult Index(string category, string sort)
         {
             var products = _productService.GetAllProducts();
 
-            // Filtering by category 
             if (!string.IsNullOrEmpty(category))
-            {
                 products = products.Where(p => p.Categories?.CategoryName == category).ToList();
-            }
 
-            // Sort by price
             products = sort switch
             {
                 "price_asc" => products.OrderBy(p => p.Price).ToList(),
@@ -33,10 +37,24 @@ namespace FlorMoon.Controllers
                 _ => products
             };
 
+            var favoriteIds = new List<int>();
+            var loggedInEmail = User.Identity?.Name;
+
+            if (!string.IsNullOrEmpty(loggedInEmail))
+            {
+                var user = _userService.GetUserByEmail(loggedInEmail);
+                if (user != null)
+                {
+                    favoriteIds = _wishlistService.GetUserWishlist(user.UserID)
+                                                 .Select(w => w.ProductID)
+                                                 .ToList();
+                }
+            }
+
+            ViewBag.FavoriteIds = favoriteIds;
             ViewBag.Categories = _categoryService.GetAllCategories();
             ViewBag.CurrentCategory = category;
             ViewBag.CurrentSort = sort;
-
             return View(products);
         }
 

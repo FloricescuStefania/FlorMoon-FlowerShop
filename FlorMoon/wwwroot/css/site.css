@@ -489,6 +489,7 @@ footer {
     width: 100%;
     overflow: hidden;
     margin-bottom: 15px;
+    position: relative;
 }
 
     .product-img-wrapper img {
@@ -964,4 +965,99 @@ footer {
     background: var(--deep-rose);
     color: #fff;
     font-weight: 500;
+}
+
+
+/* =================== WISHLIST PAGE ======================*/
+
+/* Wishlist heart - top right corner */
+.wishlist-form-container {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    margin: 0;
+}
+
+.btn-wishlist-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+    .btn-wishlist-circle:hover {
+        transform: scale(1.1);
+        background-color: #fff;
+    }
+
+.heart-icon-style {
+    font-size: 22px;
+}
+
+
+.wishlist-simple-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.wishlist-card-simple {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+    .wishlist-card-simple:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(140, 61, 71, 0.1);
+    }
+
+    .wishlist-card-simple .image-container {
+        width: 100%;
+        height: 300px; 
+        overflow: hidden;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+        .wishlist-card-simple .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+
+.product-name-wish {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--mauve);
+    margin-bottom: 8px;
+    text-decoration: none;
+}
+
+.product-price-wish {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 20px;
+}
+
+.product-info-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
 }

@@ -1,4 +1,5 @@
 ﻿using FlorMoon.Data;
+using FlorMoon.Interfaces;
 using FlorMoon.Repository.Interfaces;
 
 namespace FlorMoon.Repository
@@ -9,6 +10,7 @@ namespace FlorMoon.Repository
         private IProductRepository _product;
         private ICategoryRepository _category;
         private IUserRepository _user;
+        private IWishlistRepository _wishlistRepository;
 
         public RepositoryWrapper(AppDbContext context)
         {
@@ -46,6 +48,18 @@ namespace FlorMoon.Repository
                     _user = new UserRepository(_context);
                 }
                 return _user;
+            }
+        }
+
+        public IWishlistRepository WishlistRepository
+        {
+            get
+            {
+                if (_wishlistRepository == null)
+                {
+                    _wishlistRepository = new WishlistRepository(_context);
+                }
+                return _wishlistRepository;
             }
         }
         public void Save()

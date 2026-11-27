@@ -132,3 +132,109 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+
+// -- Wishlist heart -- //
+document.addEventListener("DOMContentLoaded", function () {
+    const wishlistButtons = document.querySelectorAll(".btn-wishlist-toggle");
+
+    let localWishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    localWishlist.forEach(productId => {
+        const heartIcon = document.getElementById(`heart-${productId}`);
+        if (heartIcon) {
+            heartIcon.classList.remove("far");
+            heartIcon.classList.add("fas");
+            heartIcon.style.color = "#e74c3c";
+        }
+    });
+
+    wishlistButtons.forEach(button => {
+        button.addEventListener("click", function (e) {
+            const isLogged = button.getAttribute("data-logged") === "true";
+
+            if (!isLogged) {
+                e.preventDefault();
+
+                const productId = parseInt(this.getAttribute("data-product-id"));
+                const heartIcon = this.querySelector(".heart-icon");
+                let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+                if (wishlist.includes(productId)) {
+                    wishlist = wishlist.filter(id => id !== productId);
+                    heartIcon.classList.remove("fas");
+                    heartIcon.classList.add("far");
+                    heartIcon.style.color = "#333";
+                } else {
+                    wishlist.push(productId);
+                    heartIcon.classList.remove("far");
+                    heartIcon.classList.add("fas");
+                    heartIcon.style.color = "#e74c3c";
+                }
+
+                localStorage.setItem("wishlist", JSON.stringify(wishlist));
+            }
+        });
+    });
+});
+
+//-- Guest Wishlist --//
+    document.addEventListener("DOMContentLoaded", function () {
+        const guestGrid = document.getElementById("guest-wishlist-grid");
+        if (!guestGrid) return;
+
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+        if (wishlist.length === 0) {
+            document.getElementById("guest-empty-state").style.display = "block";
+            return;
+        }
+
+        const params = new URLSearchParams();
+        wishlist.forEach(id => params.append("ids", id));
+
+        fetch(`/Wishlist/GetGuestProducts?${params.toString()}`)
+            .then(response => response.json())
+            .then(products => {
+                if (products.length === 0) {
+                    document.getElementById("guest-empty-state").style.display = "block";
+                    return;
+                }
+
+                document.getElementById("guest-title").style.display = "block";
+                guestGrid.innerHTML = "";
+
+                products.forEach(product => {
+                    const card = document.createElement("div");
+                    card.className = "wishlist-card-simple";
+                    card.id = `guest-card-${product.productID}`;
+
+                    card.innerHTML = `
+                            <a href="/Store/Product/${product.productID}" class="product-info-link">
+                                <div class="image-container">
+                                    <img src="/Images/${product.imagePath || 'no-image.png'}" alt="${product.productName}" onerror="this.src='/Images/no-image.png';" />
+                                </div>
+                                <h5 class="product-name-wish">${product.productName}</h5>
+                                <p class="product-price-wish">${product.price.toFixed(2)} €</p>
+                            </a>
+                            <button type="button" class="btn-wishlist-remove" onclick="removeGuestItem(${product.productID})">Remove</button>
+                        `;
+                    guestGrid.appendChild(card);
+                });
+            })
+            .catch(error => console.error("Error fetching guest wishlist:", error));
+    });
+
+
+function removeGuestItem(productId) {
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    wishlist = wishlist.filter(id => id !== productId);
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+    const card = document.getElementById(`guest-card-${productId}`);
+    if (card) card.remove();
+
+    if (wishlist.length === 0) {
+        document.getElementById("guest-title").style.display = "none";
+        document.getElementById("guest-empty-state").style.display = "block";
+    }
+}

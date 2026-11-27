@@ -1,5 +1,4 @@
-﻿
-@model IEnumerable<FlorMoon.Models.Product>
+﻿@model IEnumerable<FlorMoon.Models.Product>
 
 <div class="container catalog-section mt-5 pt-5" id="catalog-section">
     <h1 class="catalog-title mb-4">Catalog</h1>
@@ -45,6 +44,24 @@
                                  onerror="this.src='/Images/no-image.png';">
                         </a>
 
+                        @{
+                            var favIds = ViewBag.FavoriteIds as List<int> ?? new List<int>();
+                            bool isFavorite = favIds.Contains(product.ProductID);
+                            bool isUserAuthenticated = User.Identity?.IsAuthenticated ?? false;
+                        }
+
+                        @if (!User.IsInRole("Admin") && !User.IsInRole("ADMINISTRATOR") && User.Identity?.Name != "admin@flormoon.com")
+                        {
+                            <form asp-controller="Wishlist" asp-action="ToggleWishlist" asp-route-productId="@product.ProductID" method="post"
+                                  class="wishlist-form wishlist-form-container">
+                                <button type="submit" class="btn-wishlist shadow-sm btn-wishlist-toggle btn-wishlist-circle"
+                                        data-product-id="@product.ProductID"
+                                        data-logged="@isUserAuthenticated.ToString().ToLower()">
+                                    <i class="@(isFavorite ? "fas" : "far") fa-heart heart-icon heart-icon-style" id="heart-@product.ProductID"
+                                       style="color:@(isFavorite ? "#e74c3c" : "#333");"></i>
+                                </button>
+                            </form>
+                        }
                     </div>
 
                     <div class="pt-3">
@@ -64,6 +81,3 @@
     </div>
 </div>
 
-@section Scripts {
-    <script src="~/js/site.js" asp-append-version="true"></script>
-}
