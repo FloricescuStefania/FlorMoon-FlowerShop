@@ -127,6 +127,56 @@ namespace FlorMoon.Migrations
                         });
                 });
 
+            modelBuilder.Entity("FlorMoon.Models.ShoppingCart", b =>
+                {
+                    b.Property<int>("ShoppingCartID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ShoppingCartID"));
+
+                    b.Property<float>("TotalPrice")
+                        .HasColumnType("real");
+
+                    b.Property<int>("userID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ShoppingCartID");
+
+                    b.HasIndex("userID");
+
+                    b.ToTable("ShoppingCart");
+                });
+
+            modelBuilder.Entity("FlorMoon.Models.ShoppingCartItem", b =>
+                {
+                    b.Property<int>("ShoppingCartItemID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ShoppingCartItemID"));
+
+                    b.Property<float>("Price")
+                        .HasColumnType("real");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("productID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("shoppingCartID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ShoppingCartItemID");
+
+                    b.HasIndex("productID");
+
+                    b.HasIndex("shoppingCartID");
+
+                    b.ToTable("ShoppingCartItems");
+                });
+
             modelBuilder.Entity("FlorMoon.Models.User", b =>
                 {
                     b.Property<int>("UserID")
@@ -406,6 +456,36 @@ namespace FlorMoon.Migrations
                     b.Navigation("Categories");
                 });
 
+            modelBuilder.Entity("FlorMoon.Models.ShoppingCart", b =>
+                {
+                    b.HasOne("FlorMoon.Models.User", "Users")
+                        .WithMany()
+                        .HasForeignKey("userID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("FlorMoon.Models.ShoppingCartItem", b =>
+                {
+                    b.HasOne("FlorMoon.Models.Product", "Products")
+                        .WithMany()
+                        .HasForeignKey("productID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FlorMoon.Models.ShoppingCart", "ShoppingCart")
+                        .WithMany("ShoppingCartItems")
+                        .HasForeignKey("shoppingCartID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Products");
+
+                    b.Navigation("ShoppingCart");
+                });
+
             modelBuilder.Entity("FlorMoon.Models.WishlistItem", b =>
                 {
                     b.HasOne("FlorMoon.Models.Product", "Product")
@@ -479,6 +559,11 @@ namespace FlorMoon.Migrations
             modelBuilder.Entity("FlorMoon.Models.Category", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("FlorMoon.Models.ShoppingCart", b =>
+                {
+                    b.Navigation("ShoppingCartItems");
                 });
 #pragma warning restore 612, 618
         }

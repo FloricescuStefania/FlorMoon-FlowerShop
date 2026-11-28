@@ -16,6 +16,8 @@ namespace FlorMoon.Data
         public DbSet<Product> Products{ get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<WishlistItem> WishlistItems { get; set; }
+        public DbSet<ShoppingCart> ShoppingCart { get; set; }
+        public DbSet<ShoppingCartItem> ShoppingCartItems { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

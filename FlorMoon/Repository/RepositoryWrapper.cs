@@ -11,6 +11,8 @@ namespace FlorMoon.Repository
         private ICategoryRepository _category;
         private IUserRepository _user;
         private IWishlistRepository _wishlistRepository;
+        private IShoppingCartRepository _shoppingCart;
+        private IShoppingCartItemRepository _shoppingCartItem;
 
         public RepositoryWrapper(AppDbContext context)
         {
@@ -60,6 +62,30 @@ namespace FlorMoon.Repository
                     _wishlistRepository = new WishlistRepository(_context);
                 }
                 return _wishlistRepository;
+            }
+        }
+
+        public IShoppingCartRepository ShoppingCartRepository
+        {
+            get
+            {
+                if (_shoppingCart == null)
+                {
+                    _shoppingCart = new ShoppingCartRepository(_context);
+                }
+                return _shoppingCart;
+            }
+        }
+
+        public IShoppingCartItemRepository ShoppingCartItemRepository
+        {
+            get
+            {
+                if (_shoppingCartItem == null)
+                {
+                    _shoppingCartItem = new ShoppingCartItemRepository(_context);
+                }
+                return _shoppingCartItem;
             }
         }
         public void Save()

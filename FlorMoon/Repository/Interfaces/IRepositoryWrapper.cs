@@ -9,6 +9,8 @@ namespace FlorMoon.Repository.Interfaces
         ICategoryRepository CategoryRepository { get; }
         IUserRepository UserRepository { get; }
         IWishlistRepository WishlistRepository { get; }
+        IShoppingCartRepository ShoppingCartRepository { get; }
+        IShoppingCartItemRepository ShoppingCartItemRepository { get; }
         void Save();
     }
 }
