@@ -59,15 +59,6 @@ namespace FlorMoon.Controllers
             User model,
             IFormFile? profilePicture)
         {
-            ModelState.Remove("Password");
-            ModelState.Remove("ProfilePicturePath");
-            ModelState.Remove("Email");
-
-            if (!ModelState.IsValid)
-            {
-                return View("Profile", model);
-            }
-
             var currentUser = _userService.GetCurrentUser();
 
             if (currentUser == null)
@@ -75,15 +66,14 @@ namespace FlorMoon.Controllers
                 return NotFound();
             }
 
-            currentUser.FirstName = model.FirstName;
-            currentUser.LastName = model.LastName;
-            currentUser.PhoneNumber = model.PhoneNumber;
+            currentUser.FirstName = model.FirstName ?? currentUser.FirstName;
+            currentUser.LastName = model.LastName ?? currentUser.LastName;
+            currentUser.PhoneNumber = model.PhoneNumber ?? "";
             currentUser.Address = model.Address ?? "";
 
             _userService.UpdateUser(currentUser, profilePicture);
 
-            TempData["ProfileSuccess"] =
-                "Your profile has been updated successfully!";
+            TempData["ProfileSuccess"] = "Your profile has been updated successfully!";
 
             return RedirectToAction(nameof(Index));
         }

@@ -1,0 +1,65 @@
+﻿@model IEnumerable<FlorMoon.Models.User>
+
+@{
+    ViewData["Title"] = "Users Management";
+}
+
+<div class="container mt-4">
+    <h2>Users Management</h2>
+    <hr />
+
+    <table class="table table-bordered table-striped align-middle">
+        <thead>
+            <tr>
+                <th>User Full Name</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Address</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var user in Model)
+                {
+                    bool isRootAdmin = user.Email.Equals("admin@flormoon.com", StringComparison.OrdinalIgnoreCase);
+                    string fullName = $"{user.FirstName} {user.LastName}".Trim();
+
+                    <tr>
+                        <td class="fw-bold">@fullName</td>
+                        <td>@user.Email</td>
+                        <td>@(string.IsNullOrEmpty(user.PhoneNumber) ? "No Phone Number" : user.PhoneNumber)</td>
+                        <td>@(string.IsNullOrEmpty(user.Address) ? "Not specified" : user.Address)</td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-2">
+                                @if (!isRootAdmin)
+                                {
+                                    <form asp-action="DeleteUser" method="post" class="d-inline"
+                                          onsubmit="return confirm('Are you sure you want to definitely delete the user @fullName?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="@user.UserID" />
+
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            Șterge
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small fst-italic">Protected System Account</span>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center">There are no registered users in the database.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
