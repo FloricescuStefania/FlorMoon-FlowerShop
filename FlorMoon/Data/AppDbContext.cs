@@ -18,6 +18,8 @@ namespace FlorMoon.Data
         public DbSet<WishlistItem> WishlistItems { get; set; }
         public DbSet<ShoppingCart> ShoppingCart { get; set; }
         public DbSet<ShoppingCartItem> ShoppingCartItems { get; set; }
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderItem> OrderItems { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -67,6 +69,19 @@ namespace FlorMoon.Data
                 if (createAdmin.Succeeded)
                 {
                     await userManager.AddToRoleAsync(newAdmin, "Administrator");
+
+                    var dbContext = serviceProvider.GetRequiredService<AppDbContext>();
+                    var existingProfile = await dbContext.Users.FirstOrDefaultAsync(u => u.Email == adminEmail);
+                    if (existingProfile == null)
+                    {
+                        dbContext.Users.Add(new User
+                        {
+                            Email = adminEmail,
+                            FirstName = "Admin",
+                            LastName = "FlorMoon"
+                        });
+                        await dbContext.SaveChangesAsync();
+                    }
                 }
             }
         }

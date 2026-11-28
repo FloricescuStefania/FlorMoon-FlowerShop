@@ -1,8 +1,16 @@
 ﻿@model FlorMoon.Models.User
 @{
     ViewData["Title"] = "Profile";
-}
 
+    if (Model.PhoneNumber == "Not specified")
+    {
+        Model.PhoneNumber = "";
+    }
+    if (Model.Address == "Not specified")
+    {
+        Model.Address = "";
+    }
+}
 @section Styles {
     <link rel="stylesheet" href="~/css/profile.css" />
 }

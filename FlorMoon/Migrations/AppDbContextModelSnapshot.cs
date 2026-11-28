@@ -56,6 +56,63 @@ namespace FlorMoon.Migrations
                         });
                 });
 
+            modelBuilder.Entity("FlorMoon.Models.Order", b =>
+                {
+                    b.Property<int>("OrderID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderID"));
+
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<float>("OrderPrice")
+                        .HasColumnType("real");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserID")
+                        .HasColumnType("int");
+
+                    b.HasKey("OrderID");
+
+                    b.HasIndex("UserID");
+
+                    b.ToTable("Orders");
+                });
+
+            modelBuilder.Entity("FlorMoon.Models.OrderItem", b =>
+                {
+                    b.Property<int>("OrderItemsID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderItemsID"));
+
+                    b.Property<int>("OrderID")
+                        .HasColumnType("int");
+
+                    b.Property<float>("Price")
+                        .HasColumnType("real");
+
+                    b.Property<int>("ProductID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("OrderItemsID");
+
+                    b.HasIndex("OrderID");
+
+                    b.HasIndex("ProductID");
+
+                    b.ToTable("OrderItems");
+                });
+
             modelBuilder.Entity("FlorMoon.Models.Product", b =>
                 {
                     b.Property<int>("ProductID")
@@ -125,6 +182,33 @@ namespace FlorMoon.Migrations
                             ProductDescription = "Fresh spring tulips.",
                             ProductName = "Pink Tulips Bouquet"
                         });
+                });
+
+            modelBuilder.Entity("FlorMoon.Models.ShippingDetail", b =>
+                {
+                    b.Property<int>("ShippingID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ShippingID"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("OrderID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ShippingID");
+
+                    b.HasIndex("OrderID")
+                        .IsUnique();
+
+                    b.ToTable("ShippingDetail");
                 });
 
             modelBuilder.Entity("FlorMoon.Models.ShoppingCart", b =>
@@ -445,6 +529,36 @@ namespace FlorMoon.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("FlorMoon.Models.Order", b =>
+                {
+                    b.HasOne("FlorMoon.Models.User", "Users")
+                        .WithMany()
+                        .HasForeignKey("UserID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("FlorMoon.Models.OrderItem", b =>
+                {
+                    b.HasOne("FlorMoon.Models.Order", "Orders")
+                        .WithMany("OrderItems")
+                        .HasForeignKey("OrderID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FlorMoon.Models.Product", "Products")
+                        .WithMany()
+                        .HasForeignKey("ProductID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Orders");
+
+                    b.Navigation("Products");
+                });
+
             modelBuilder.Entity("FlorMoon.Models.Product", b =>
                 {
                     b.HasOne("FlorMoon.Models.Category", "Categories")
@@ -454,6 +568,17 @@ namespace FlorMoon.Migrations
                         .IsRequired();
 
                     b.Navigation("Categories");
+                });
+
+            modelBuilder.Entity("FlorMoon.Models.ShippingDetail", b =>
+                {
+                    b.HasOne("FlorMoon.Models.Order", "Orders")
+                        .WithOne("ShippingDetails")
+                        .HasForeignKey("FlorMoon.Models.ShippingDetail", "OrderID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Orders");
                 });
 
             modelBuilder.Entity("FlorMoon.Models.ShoppingCart", b =>
@@ -559,6 +684,13 @@ namespace FlorMoon.Migrations
             modelBuilder.Entity("FlorMoon.Models.Category", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("FlorMoon.Models.Order", b =>
+                {
+                    b.Navigation("OrderItems");
+
+                    b.Navigation("ShippingDetails");
                 });
 
             modelBuilder.Entity("FlorMoon.Models.ShoppingCart", b =>

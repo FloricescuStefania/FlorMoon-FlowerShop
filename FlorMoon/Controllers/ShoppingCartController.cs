@@ -17,12 +17,14 @@ namespace FlorMoon.Controllers
         private readonly IShoppingCartService _shoppingCartService;
         private readonly IProductService _productService;
         private readonly IUserService _userService;
+        private readonly IOrderService _orderService;
 
-        public ShoppingCartController(IShoppingCartService shoppingCartService, IProductService productService, IRepositoryWrapper repositoryWrapper, IUserService userService)
+        public ShoppingCartController(IShoppingCartService shoppingCartService, IProductService productService, IRepositoryWrapper repositoryWrapper, IUserService userService, IOrderService orderService)
         {
             _shoppingCartService = shoppingCartService;
             _productService = productService;
             _userService = userService;
+            _orderService = orderService;
         }
 
         public IActionResult Index()
@@ -140,6 +142,218 @@ namespace FlorMoon.Controllers
             }
 
             return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public IActionResult Checkout()
+        {
+            if (User.Identity.IsAuthenticated && User.IsInRole("Administrator"))
+            {
+                TempData["ErrorMessage"] = "Administrative accounts do not place orders.";
+                return RedirectToAction("Index", "Home");
+            }
+
+            var user = _userService.GetCurrentUser();
+            if (user == null)
+            {
+                return Redirect("/Identity/Account/Login");
+            }
+
+            var cart = _shoppingCartService.GetShoppingCartByUserID(user.UserID);
+            var cartItems = cart?.ShoppingCartItems?.ToList() ?? new List<ShoppingCartItem>();
+
+            if (!cartItems.Any())
+            {
+                TempData["Message"] = "Your cart is empty.";
+                return RedirectToAction("Index");
+            }
+
+            string address = user.Address ?? "";
+            if (address.Contains("user profile") || address.Contains("implicit missing"))
+            {
+                address = "";
+            }
+
+            string phoneNumber = user.PhoneNumber ?? "";
+            if (phoneNumber.Contains("user profile") || phoneNumber.Contains("implicit missing") || phoneNumber == "Not specified")
+            {
+                phoneNumber = "";
+            }
+
+            var shippingDetail = new ShippingDetail
+            {
+                Address = address,
+                PhoneNumber = phoneNumber 
+            };
+
+            ViewBag.User = user;
+            ViewBag.CartItems = cartItems;
+            return View(shippingDetail);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Checkout(ShippingDetail shippingDetail)
+        {
+            ModelState.Remove("ShippingDetails");
+            ModelState.Remove("OrderItems");
+            ModelState.Remove("Products");
+
+            if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Administrator"))
+            {
+                TempData["ErrorMessage"] = "Administrative accounts do not place orders.";
+                return RedirectToAction("Index", "Home");
+            }
+
+            var user = _userService.GetCurrentUser();
+            if (user == null)
+            {
+                return Redirect("/Identity/Account/Login");
+            }
+
+            var cart = _shoppingCartService.GetShoppingCartByUserID(user.UserID);
+            var cartItems = cart?.ShoppingCartItems?.ToList() ?? new List<ShoppingCartItem>();
+
+            if (!cartItems.Any())
+            {
+                TempData["Message"] = "Your cart is empty.";
+                return RedirectToAction("Index");
+            }
+
+            if (string.IsNullOrWhiteSpace(shippingDetail.Address) ||
+                shippingDetail.Address.Trim().Equals("Delivery to the address in the user's profile", StringComparison.OrdinalIgnoreCase) ||
+                shippingDetail.Address.Length < 5)
+            {
+                ModelState.AddModelError("Address", "Please enter a valid and specific delivery address.");
+            }
+
+            if (string.IsNullOrWhiteSpace(shippingDetail.PhoneNumber) ||
+                shippingDetail.PhoneNumber.Length < 6)
+            {
+                ModelState.AddModelError("PhoneNumber", "Please enter a valid phone number.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.User = user;
+                ViewBag.CartItems = cartItems;
+                return View(shippingDetail);
+            }
+
+            float totalCalculat = 0;
+            var orderItemsCurate = new List<OrderItem>();
+
+            foreach (var item in cartItems)
+            {
+                float pretProdus = item.Price;
+
+                if (item.Products != null)
+                {
+                    pretProdus = item.Products.Price;
+                }
+                else
+                {
+                    var p = _productService.GetProductById(item.productID);
+                    if (p != null) pretProdus = p.Price;
+                }
+
+                totalCalculat += pretProdus * item.Quantity;
+
+                orderItemsCurate.Add(new OrderItem
+                {
+                    ProductID = item.productID,
+                    Quantity = item.Quantity,
+                    Price = pretProdus
+                });
+            }
+
+            var order = new Order
+            {
+                UserID = user.UserID,
+                Status = "Pending",
+                OrderPrice = totalCalculat,
+                OrderItems = orderItemsCurate,
+                OrderDate = DateTime.Now
+            };
+
+            if (shippingDetail != null)
+            {
+                order.ShippingDetails = new ShippingDetail
+                {
+                    Address = shippingDetail.Address.Trim(),
+                    PhoneNumber = shippingDetail.PhoneNumber.Trim()
+                };
+            }
+
+            try
+            {
+                _orderService.CompleteOrder(order, user.UserID);
+
+                bool needsUpdate = false;
+
+                if (string.IsNullOrEmpty(user.Address) || user.Address.Contains("user profile") || user.Address.Contains("implicit missing"))
+                {
+                    user.Address = shippingDetail.Address.Trim();
+                    needsUpdate = true;
+                }
+
+                if (string.IsNullOrEmpty(user.PhoneNumber) || user.PhoneNumber.Contains("user profile") || user.PhoneNumber == "Not specified")
+                {
+                    user.PhoneNumber = shippingDetail.PhoneNumber.Trim();
+                    needsUpdate = true;
+                }
+
+                if (needsUpdate)
+                {
+                    _userService.UpdateUser(user);
+                }
+
+                return RedirectToAction("OrderConfirmation", new { id = order.OrderID });
+            }
+            catch (Exception ex)
+            {
+                string mesajComplet = ex.Message + (ex.InnerException != null ? " -> " + ex.InnerException.Message : "");
+                ModelState.AddModelError("", "Error saving: " + mesajComplet);
+
+                foreach (var item in cartItems)
+                {
+                    if (item.Products == null) item.Products = _productService.GetProductById(item.productID);
+                }
+                ViewBag.User = user;
+                ViewBag.CartItems = cartItems;
+                return View(shippingDetail);
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CancelOrder(int id)
+        {
+            var order = _orderService.GetOrderById(id);
+
+            if (order != null)
+            {
+                order.Status = "Canceled";
+                _orderService.UpdateOrder(order);
+
+                return RedirectToAction("OrderConfirmation", new { id = id });
+            }
+
+            return NotFound();
+        }
+
+        public IActionResult OrderConfirmation(int id)
+        {
+            var order = _orderService.GetOrderById(id);
+
+            if (order == null)
+            {
+                TempData["ErrorMessage"] = "The requested command could not be found.";
+                return RedirectToAction("Index", "Home");
+            }
+
+            ViewBag.OrderId = id;
+            return View(order);
         }
     }
 }
