@@ -13,6 +13,7 @@ namespace FlorMoon.Repository.Interfaces
         IShoppingCartItemRepository ShoppingCartItemRepository { get; }
         IOrderRepository OrderRepository { get; }
         IOrderItemRepository OrderItemRepository { get; }
+        IReviewRepository ReviewRepository { get; }
         void Save();
     }
 }

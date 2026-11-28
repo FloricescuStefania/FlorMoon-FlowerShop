@@ -15,6 +15,7 @@ namespace FlorMoon.Repository
         private IShoppingCartItemRepository _shoppingCartItem;
         private IOrderRepository _order;
         private IOrderItemRepository _orderItem;
+        private IReviewRepository _review;
 
         public RepositoryWrapper(AppDbContext context)
         {
@@ -111,6 +112,17 @@ namespace FlorMoon.Repository
                     _orderItem = new OrderItemRepository(_context);
                 }
                 return _orderItem;
+            }
+        }
+        public IReviewRepository ReviewRepository
+        {
+            get
+            {
+                if (_review == null)
+                {
+                    _review = new ReviewRepository(_context);
+                }
+                return _review;
             }
         }
         public void Save()
