@@ -8,7 +8,7 @@ namespace FlorMoon.Models
 
         [Required(ErrorMessage = "Address is required.")]
         public String Address { get; set; }
-        public string PhoneNumber { get; set; }
+        public string? PhoneNumber { get; set; }
 
         public int OrderID { get; set; }
         public Order? Orders { get; set; }

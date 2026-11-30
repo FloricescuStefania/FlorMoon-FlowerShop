@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="~/css/wishlist.css" asp-append-version="true" />
 }
 
-<div class="container mt-5 pt-5">
+<div class="container mt-0 pt-0">
     <div id="wishlist-content">
         @if (User.Identity != null && User.Identity.IsAuthenticated)
         {
@@ -33,10 +33,10 @@
             }
             else
             {
-                <div class="text-center py-5">
+                <div class="text-center py-3">
                     <h2 class="catalog-title">Your wishlist is empty.</h2>
                     <p class="text-muted mb-4">It looks like you haven't saved any products yet.</p>
-                    <a asp-controller="Store" asp-action="Index" class="btn-primary text-decoration-none">Explore the Catalog</a>
+                    <a asp-controller="Store" asp-action="Index" class="btn-primary text-white text-decoration-none">Explore the Catalog</a>
                 </div>
             }
         }
@@ -45,10 +45,10 @@
             <h2 class="catalog-title text-center mb-5" id="guest-title" style="display:none;">My Wishlist</h2>
             <div class="wishlist-simple-grid" id="guest-wishlist-grid"></div>
 
-            <div class="text-center py-5" id="guest-empty-state" style="display:none;">
+            <div class="text-center py-3" id="guest-empty-state" style="display:none;">
                 <h2 class="catalog-title">Your wishlist is empty.</h2>
                 <p class="text-muted mb-4">It looks like you haven't saved any products yet.</p>
-                <a asp-controller="Store" asp-action="Index" class="btn-primary text-decoration-none">Explore the Catalog</a>
+                <a asp-controller="Store" asp-action="Index" class="btn-primary text-white text-decoration-none">Explore the Catalog</a>
             </div>
         }
     </div>

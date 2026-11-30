@@ -17,6 +17,8 @@ namespace FlorMoon.Services
         {
             return _repositoryWrapper.ReviewRepository
                 .FindAll()
+                .Include(r => r.Users)
+                .Include(r => r.Products) 
                 .ToList();
         }
 

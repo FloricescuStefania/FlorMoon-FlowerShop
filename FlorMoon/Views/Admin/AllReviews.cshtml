@@ -15,7 +15,7 @@
                         <tr>
                             <th>Review ID</th>
                             <th>Client</th>
-                            <th>Product ID</th>
+                            <th>Product</th>
                             <th>Rating</th>
                             <th>Review Text</th>
                             <th class="text-center">Actions</th>
@@ -37,7 +37,12 @@
                                             <small class="text-muted">@review.Users.Email</small>
                                         }
                                     </td>
-                                    <td>#@review.ProductID</td>
+                                    <td>
+                                        <span class="fw-bold d-block">
+                                            @(review.Products != null ? review.Products.ProductName : "Unknown product")
+                                        </span>
+                                        <small class="text-muted">ID: #@review.ProductID</small>
+                                    </td>
                                     <td>
                                         <div class="text-warning">
                                             <span class="ms-1 small text-muted">(@review.Rating/5)</span>
