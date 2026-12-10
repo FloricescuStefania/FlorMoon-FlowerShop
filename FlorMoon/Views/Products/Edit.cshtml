@@ -1,54 +1,58 @@
 ﻿@model FlorMoon.Models.Product
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Edit Product";
 }
 
-<div class="row justify-content-center mt-5 pt-2">
-    <div class="col-md-4">
-        <h1>Edit</h1>
+<div class="row justify-content-center mt-3 pt-2 mb-5">
+    <div class="col-md-5">
+        <h1 class="page-heading">Edit Product</h1>
+        <hr class="mb-3" />
 
-        <form asp-action="Edit" enctype="multipart/form-data">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <form asp-action="Edit" enctype="multipart/form-data" class="product-create-card">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
             <input type="hidden" asp-for="ProductID" />
             <input type="hidden" asp-for="ImagePath" />
 
-            <div class="form-group">
-                <label asp-for="ProductName" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="ProductName" class="form-label">Product Name</label>
                 <input asp-for="ProductName" class="form-control" />
                 <span asp-validation-for="ProductName" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="ProductDescription" class="control-label"></label>
+
+            <div class="mb-3">
+                <label asp-for="ProductDescription" class="form-label">Product Description</label>
                 <input asp-for="ProductDescription" class="form-control" />
                 <span asp-validation-for="ProductDescription" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Price" class="control-label"></label>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label">Price</label>
                 <input asp-for="Price" class="form-control" />
                 <span asp-validation-for="Price" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label class="control-label">Poza curenta</label><br />
-                <img id="imagePreview" src="~/Images/@Model.ImagePath" alt="Poza produs"
-                     style="max-width:100px; max-height:100px; object-fit:cover;" />
+            <div class="mb-3">
+                <label class="form-label d-block">Current Image</label>
+                <img id="imagePreview" src="~/Images/@Model.ImagePath" alt="Product Image"
+                     class="current-product-img" />
             </div>
 
-            <div class="form-group">
-                <label class="control-label">Schimba poza</label>
+            <div class="mb-3">
+                <label class="form-label">Change Image</label>
                 <input type="file" name="imageFile" id="imageFile" class="form-control"
                        accept="image/png, image/jpeg, image/webp" />
             </div>
 
-            <div class="form-group">
-                <label asp-for="CategoryID" class="control-label"></label>
-                <select asp-for="CategoryID" class="form-control" asp-items="ViewBag.CategoryID"></select>
+            <div class="mb-4">
+                <label asp-for="CategoryID" class="form-label">Category</label>
+                <select asp-for="CategoryID" class="form-select" asp-items="ViewBag.CategoryID"></select>
                 <span asp-validation-for="CategoryID" class="text-danger"></span>
             </div>
-            <div class="form-group d-flex align-items-stretch gap-2">
-                <input type="submit" value="Save" class="btn btn-primary" />
-                <a asp-action="Index" class="btn-back-list">Back to List</a>
+
+            <div class="d-flex align-items-center gap-3">
+                <button type="submit" class="btn-simple-save">Save</button>
+                <a asp-action="Index" class="simple-back-link">Back to List</a>
             </div>
         </form>
     </div>

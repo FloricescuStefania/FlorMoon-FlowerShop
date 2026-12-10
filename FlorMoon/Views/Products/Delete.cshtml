@@ -1,55 +1,37 @@
 ﻿@model FlorMoon.Models.Product
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Delete Product";
 }
 
-
-<div class="row justify-content-center mt-5 pt-5">
+<div class="row justify-content-center mt-3 pt-2 mb-5">
     <div class="col-md-8 col-lg-5">
-        <h1 class="text-center">Delete</h1>
+        <h1 class="text-center page-heading">Delete Product</h1>
+        <p class="text-center delete-confirm-text">Are you sure you want to delete this product?</p>
 
-        <div>
-            <hr />
-            <dl class="row">
-                <dt class="col-sm-5">
-                    @Html.DisplayNameFor(model => model.ProductName)
-                </dt>
-                <dd class="col-sm-7">
-                    @Html.DisplayFor(model => model.ProductName)
-                </dd>
-                <dt class="col-sm-5">
-                    @Html.DisplayNameFor(model => model.ProductDescription)
-                </dt>
-                <dd class="col-sm-7">
-                    @Html.DisplayFor(model => model.ProductDescription)
-                </dd>
-                <dt class="col-sm-5">
-                    @Html.DisplayNameFor(model => model.Price)
-                </dt>
-                <dd class="col-sm-7">
-                    @Html.DisplayFor(model => model.Price)
-                </dd>
-                <dt class="col-sm-5">
-                    @Html.DisplayNameFor(model => model.ImagePath)
-                </dt>
-                <dd class="col-sm-7">
-                    @Html.DisplayFor(model => model.ImagePath)
-                </dd>
-                <dt class="col-sm-5">
-                    @Html.DisplayNameFor(model => model.Categories)
-                </dt>
-                <dd class="col-sm-7">
-                    @Html.DisplayFor(model => model.Categories.CategoryName)
-                </dd>
+        <div class="simple-details-card">
+            <dl class="row mb-4">
+                <dt class="col-sm-5 detail-label">Product Name</dt>
+                <dd class="col-sm-7 detail-value">@Html.DisplayFor(model => model.ProductName)</dd>
+
+                <dt class="col-sm-5 detail-label">Product Description</dt>
+                <dd class="col-sm-7 detail-value">@Html.DisplayFor(model => model.ProductDescription)</dd>
+
+                <dt class="col-sm-5 detail-label">Price</dt>
+                <dd class="col-sm-7 detail-value">@Html.DisplayFor(model => model.Price)</dd>
+
+                <dt class="col-sm-5 detail-label">Image</dt>
+                <dd class="col-sm-7 detail-value text-break">@Html.DisplayFor(model => model.ImagePath)</dd>
+
+                <dt class="col-sm-5 detail-label">Category</dt>
+                <dd class="col-sm-7 detail-value">@Html.DisplayFor(model => model.Categories.CategoryName)</dd>
             </dl>
 
-            <form asp-action="Delete" class="d-flex justify-content-center align-items-stretch gap-2">
+            <form asp-action="Delete" class="d-flex justify-content-center align-items-center gap-3">
                 <input type="hidden" asp-for="ProductID" />
-                <input type="submit" value="Delete" class="btn-delete-confirm" />
-                <a asp-action="Index" class="btn-back-list">Back to List</a>
+                <button type="submit" class="btn-simple-delete">Delete</button>
+                <a asp-action="Index" class="simple-back-link">Back to List</a>
             </form>
         </div>
     </div>
 </div>
-
