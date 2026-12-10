@@ -41,7 +41,6 @@ namespace FlorMoon.Controllers
                     LastName = "",
                     PhoneNumber = "",
                     Address = "",
-                    Password = "IdentityManaged",
                     ProfilePicturePath = "/Images/default-avatar.png"
                 };
                 _userService.CreateUser(user);
@@ -56,6 +55,7 @@ namespace FlorMoon.Controllers
 
         // POST: /Wishlist/ToggleWishlist
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult ToggleWishlist(int productId)
         {
             var loggedInEmail = User.Identity?.Name;

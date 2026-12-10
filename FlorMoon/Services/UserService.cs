@@ -42,7 +42,6 @@ namespace FlorMoon.Services
                     Email = loggedInEmail,
                     FirstName = "New",
                     LastName = "User",
-                    Password = "ManagedByIdentity",
                     Address = "",
                     PhoneNumber = "",
                     ProfilePicturePath = "/images/default-avatar.png"
@@ -93,7 +92,16 @@ namespace FlorMoon.Services
 
         public IEnumerable<User> GetAllUsers() => _repoWrapper.UserRepository.FindAll();
         public void CreateUser(User user) { _repoWrapper.UserRepository.Create(user); _repoWrapper.Save(); }
-        public void DeleteUser(int id) { }
+        public void DeleteUser(int id)
+        {
+            var user = GetUserById(id);
+            if (user != null)
+            {
+                // The database also deletes the user's orders, reviews, cart and wishlist
+                _repoWrapper.UserRepository.Delete(user);
+                _repoWrapper.Save();
+            }
+        }
         public bool EmailExists(string email) => GetUserByEmail(email) != null;
         public User? Authenticate(string email, string password) => null;
     }

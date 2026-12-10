@@ -12,13 +12,16 @@ namespace FlorMoon.Controllers
     {
         private readonly IUserService _userService;
         private readonly SignInManager<IdentityUser> _signInManager;
+        private readonly UserManager<IdentityUser> _userManager;
 
         public ProfileController(
             IUserService userService,
-            SignInManager<IdentityUser> signInManager)
+            SignInManager<IdentityUser> signInManager,
+            UserManager<IdentityUser> userManager)
         {
             _userService = userService;
             _signInManager = signInManager;
+            _userManager = userManager;
         }
 
         public IActionResult Index()
@@ -66,6 +69,18 @@ namespace FlorMoon.Controllers
                 return NotFound();
             }
 
+            if (profilePicture != null && profilePicture.Length > 0)
+            {
+                var allowed = new[] { ".jpg", ".jpeg", ".png" };
+                var extension = Path.GetExtension(profilePicture.FileName).ToLowerInvariant();
+
+                if (!allowed.Contains(extension))
+                {
+                    TempData["ProfileError"] = "Invalid format. Please use JPG or PNG.";
+                    return RedirectToAction(nameof(Index));
+                }
+            }
+
             currentUser.FirstName = model.FirstName ?? currentUser.FirstName;
             currentUser.LastName = model.LastName ?? currentUser.LastName;
             currentUser.PhoneNumber = model.PhoneNumber ?? "";
@@ -80,39 +95,22 @@ namespace FlorMoon.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult ChangePassword(
-            int userId,
+        public async Task<IActionResult> ChangePassword(
             string currentPassword,
             string newPassword,
             string confirmPassword)
         {
-            var currentUser = _userService.GetCurrentUser();
+            // The password belongs to the Identity account used for login
+            var identityUser = await _userManager.GetUserAsync(User);
 
-            if (currentUser == null)
-            {
-                TempData["ProfileError"] =
-                    "Please fill in your account information details first.";
-
-                return RedirectToAction(nameof(Index));
-            }
-
-            if (currentUser.UserID != userId)
-            {
-                return Forbid();
-            }
-
-            var user = _userService.GetUserById(userId);
-
-            if (user == null)
+            if (identityUser == null)
             {
                 return NotFound();
             }
 
-            if (user.Password != currentPassword)
+            if (string.IsNullOrWhiteSpace(currentPassword) || string.IsNullOrWhiteSpace(newPassword))
             {
-                TempData["ProfileError"] =
-                    "The current password is incorrect.";
-
+                TempData["ProfileError"] = "Please fill in all password fields.";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -124,15 +122,20 @@ namespace FlorMoon.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            if (!string.IsNullOrWhiteSpace(newPassword))
+            var result = await _userManager.ChangePasswordAsync(identityUser, currentPassword, newPassword);
+
+            if (!result.Succeeded)
             {
-                user.Password = newPassword;
+                TempData["ProfileError"] =
+                    string.Join(" ", result.Errors.Select(e => e.Description));
 
-                _userService.UpdateUser(user, null);
-
-                TempData["PasswordSuccess"] =
-                    "Password updated successfully!";
+                return RedirectToAction(nameof(Index));
             }
+
+            // Keeps the user logged in after the password change
+            await _signInManager.RefreshSignInAsync(identityUser);
+
+            TempData["PasswordSuccess"] = "Password updated successfully!";
 
             return RedirectToAction(nameof(Index));
         }

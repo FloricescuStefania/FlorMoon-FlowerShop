@@ -19,7 +19,7 @@ body {
     background-color: var(--cream);
     color: var(--dark);
     font-weight: 300;
-    padding-top: 50px;
+    padding-top: 90px;
 }
 
 /* ================================== NAVBAR =================================== */
@@ -97,7 +97,6 @@ body {
         color: #fff;
     }
 
-
 /* ============================== Footer =============================== */
 footer {
     background-color: var(--soft-pink);
@@ -131,6 +130,7 @@ footer {
     display: flex;
     align-items: center;
 }
+
 /* ============================ Contact Page =============================== */
 
 /* Contact banner */
@@ -242,22 +242,6 @@ footer {
     margin: 0 auto 2rem;
     font-weight: 300;
 }
-
-.btn-promo {
-    display: inline-block;
-    padding: 10px 30px;
-    border: 1px solid white;
-    color: white;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    transition: 0.3s;
-}
-
-    .btn-promo:hover {
-        background: white;
-        color: black;
-    }
 
 .services-main-title {
     font-family: var(--font-sans);
@@ -394,6 +378,7 @@ footer {
     font-weight: 500;
     text-shadow: 0 1px 6px rgba(0,0,0,0.45);
 }
+
 /* product buttons(order now)*/
 .arr-card-btn {
     position: absolute;
@@ -448,10 +433,6 @@ footer {
     display: block;
 }
 
-.cursor-pointer {
-    cursor: pointer;
-}
-
 .accordion-item-custom span {
     letter-spacing: 0.5px;
 }
@@ -501,20 +482,6 @@ footer {
 
 .product-item:hover img {
     transform: scale(1.05);
-}
-
-.product-name {
-    font-family: var(--font-sans);
-    font-size: 2rem;
-    font-weight: 500;
-    margin-bottom: 5px;
-    color: #000;
-}
-
-.product-price {
-    font-size: 0.9rem;
-    color: black;
-    margin-bottom: 30px;
 }
 
 .btn-order-outline {
@@ -614,13 +581,6 @@ footer {
 /* ----- SIDE BAR -----*/
 .profile-sidebar {
     text-align: center;
-}
-
-.profile-logo {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: #1a1a1a;
-    line-height: 1;
 }
 
 .profile-name {
@@ -739,11 +699,6 @@ footer {
         box-shadow: 0 0 0 3px rgba(74, 94, 58, 0.1);
     }
 
-.field-textarea {
-    resize: vertical;
-    min-height: 90px;
-}
-
 /* ── Save button ── */
 .btn-save {
     background-color: var(--deep-rose);
@@ -764,7 +719,6 @@ footer {
         color: #fff;
     }
 
-
 /* ================= PRODUCTS MANAGEMENT ================= */
 .products-page {
     padding: 30px;
@@ -772,8 +726,10 @@ footer {
 
 .products-header {
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    gap: 15px;
     margin-bottom: 25px;
 }
 
@@ -791,6 +747,7 @@ footer {
     background: white;
     padding: 20px;
     border: 1px solid var(--border);
+    overflow-x: auto;
 }
 
 .add-product-btn {
@@ -803,6 +760,7 @@ footer {
 
 .products-table {
     width: 100%;
+    min-width: 650px;
     border-collapse: collapse;
 }
 
@@ -819,8 +777,10 @@ footer {
     }
 
 .product-price {
+    font-size: 0.9rem;
     color: var(--deep-rose);
     font-weight: 600;
+    margin-bottom: 30px;
 }
 
 .category-badge {
@@ -832,9 +792,10 @@ footer {
 }
 
 .action-buttons {
-    display: flex;
+    display: inline-flex;
     justify-content: center;
-    gap: 6px;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
@@ -868,31 +829,7 @@ footer {
     color: var(--mid);
 }
 
-    .products-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    .products-container {
-        overflow-x: auto;
-    }
-
-    .products-table {
-        min-width: 650px;
-    }
-}
-
-
-/* PRODUCT DETAILS */
-.details-page {
-    width: 100%;
-    min-height: 80vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
+/* ====================== PRODUCT DETAILS ====================== */
 .details-container {
     width: 650px;
     max-width: 90%;
@@ -943,31 +880,6 @@ footer {
     color: var(--mauve);
 }
 
-
-.btn-back-list {
-    display: inline-flex;
-    align-items: center;
-    padding: 0 1.5rem;
-    border: 1px solid var(--deep-rose);
-    border-radius: 50px;
-    color: var(--deep-rose);
-    text-decoration: none;
-    font-weight: 500;
-    white-space: nowrap;
-}
-
-.btn-delete-confirm {
-    display: inline-flex;
-    align-items: center;
-    padding: 0 1.5rem;
-    border: 1px solid var(--deep-rose);
-    border-radius: 50px;
-    background: var(--deep-rose);
-    color: #fff;
-    font-weight: 500;
-}
-
-
 /* =================== WISHLIST PAGE ======================*/
 
 /* Wishlist heart - top right corner */
@@ -1001,7 +913,6 @@ footer {
 .heart-icon-style {
     font-size: 22px;
 }
-
 
 .wishlist-simple-grid {
     display: grid;
@@ -1062,7 +973,6 @@ footer {
     display: block;
 }
 
-
 /*========================== CATEGORIES MANAGEMENT =============================*/
 /* ── Admin Categories Layout ── */
 .admin-categories-page {
@@ -1086,12 +996,6 @@ footer {
     font-weight: 500;
     color: var(--mauve);
     margin: 0;
-}
-
-.admin-subtitle {
-    margin: 4px 0 0;
-    color: var(--mid);
-    font-size: 0.95rem;
 }
 
 /* ── Primary Button ── */
@@ -1165,12 +1069,6 @@ footer {
     white-space: nowrap;
 }
 
-.action-buttons {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
 .btn-action {
     display: inline-block;
     padding: 7px 14px;
@@ -1216,16 +1114,11 @@ footer {
         color: var(--mauve);
     }
 
-
-body {
-    font-family: var(--font-sans);
-    background-color: var(--cream);
-    color: var(--dark);
-    font-weight: 300;
-    padding-top: 90px;
-}
-
-.create-category-wrap {
+/* ── Category & product forms ── */
+.create-category-wrap,
+.details-category-wrap,
+.edit-category-wrap,
+.delete-category-wrap {
     max-width: 520px;
     margin: 0 auto;
     padding: 20px 16px 40px;
@@ -1238,28 +1131,13 @@ body {
     margin-bottom: 20px;
 }
 
-.simple-form {
+.simple-form,
+.simple-details-card {
     background: #fff;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 24px;
 }
-
-.btn-simple-save {
-    background-color: var(--rose);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 8px 18px;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-    .btn-simple-save:hover {
-        background-color: var(--deep-rose);
-        color: #fff;
-    }
 
 .simple-back-link {
     color: var(--mid);
@@ -1271,20 +1149,6 @@ body {
         color: var(--deep-rose);
         text-decoration: underline;
     }
-
-
-.details-category-wrap {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 20px 16px 40px;
-}
-
-.simple-details-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 24px;
-}
 
 .detail-row {
     display: flex;
@@ -1305,24 +1169,6 @@ body {
     color: var(--dark);
     font-weight: 400;
 }
-
-.btn-simple-back {
-    display: inline-block;
-    background-color: var(--soft-pink);
-    color: var(--mauve);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 16px;
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-    .btn-simple-back:hover {
-        background-color: var(--blush);
-        color: var(--dark);
-    }
-
 
 .btn-edit-solid {
     display: inline-block;
@@ -1346,30 +1192,6 @@ body {
         text-decoration: none;
     }
 
-.simple-back-link {
-    color: var(--mid);
-    text-decoration: none;
-    font-size: 0.95rem;
-}
-
-    .simple-back-link:hover {
-        color: var(--deep-rose);
-        text-decoration: underline;
-    }
-
-.edit-category-wrap {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 20px 16px 40px;
-}
-
-.simple-form {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 24px;
-}
-
 .btn-simple-save {
     display: inline-block;
     background-color: var(--rose);
@@ -1389,23 +1211,6 @@ body {
         color: #fff;
         text-decoration: none;
     }
-
-.simple-back-link {
-    color: var(--mid);
-    text-decoration: none;
-    font-size: 0.9rem;
-}
-
-    .simple-back-link:hover {
-        color: var(--deep-rose);
-        text-decoration: underline;
-    }
-
-.delete-category-wrap {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 20px 16px 40px;
-}
 
 .delete-confirm-text {
     color: var(--mid);

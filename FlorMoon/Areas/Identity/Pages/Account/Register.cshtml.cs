@@ -109,7 +109,6 @@ namespace FlorMoon.Areas.Identity.Pages.Account
                         Email = Input.Email,
                         FirstName = Input.FirstName,
                         LastName = Input.LastName,
-                        Password = Input.Password,
                         PhoneNumber = "Not specified",
                         Address = "Not specified"
                     };

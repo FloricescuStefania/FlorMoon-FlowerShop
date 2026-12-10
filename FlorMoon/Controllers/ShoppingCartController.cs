@@ -2,6 +2,7 @@
 using FlorMoon.Models;
 using FlorMoon.Repository.Interfaces;
 using FlorMoon.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -50,6 +51,7 @@ namespace FlorMoon.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult AddToCart(int productId, int quantity = 1)
         {
             if (User.Identity.IsAuthenticated && User.IsInRole("Administrator"))
@@ -83,6 +85,9 @@ namespace FlorMoon.Controllers
                 _shoppingCartService.CreateShoppingCart(cart);
             }
 
+            // Reject zero or negative quantities sent by hand
+            if (quantity < 1) quantity = 1;
+
             var product = _productService.GetProductById(productId);
             if (product != null)
             {
@@ -93,6 +98,7 @@ namespace FlorMoon.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult RemoveFromCart(int itemId)
         {
             var user = _userService.GetCurrentUser();
@@ -111,6 +117,7 @@ namespace FlorMoon.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult ClearCart()
         {
             var user = _userService.GetCurrentUser();
@@ -121,6 +128,7 @@ namespace FlorMoon.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult UpdateQuantity(int itemId, string action)
         {
             var user = _userService.GetCurrentUser();
@@ -326,12 +334,13 @@ namespace FlorMoon.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         [ValidateAntiForgeryToken]
         public IActionResult CancelOrder(int id)
         {
             var order = _orderService.GetOrderById(id);
 
-            if (order != null)
+            if (order != null && IsOwnOrder(order))
             {
                 order.Status = "Canceled";
                 _orderService.UpdateOrder(order);
@@ -342,11 +351,13 @@ namespace FlorMoon.Controllers
             return NotFound();
         }
 
+        [Authorize]
         public IActionResult OrderConfirmation(int id)
         {
             var order = _orderService.GetOrderById(id);
 
-            if (order == null)
+            // Only the customer who placed the order (or an administrator) may see it
+            if (order == null || (!IsOwnOrder(order) && !User.IsInRole("Administrator")))
             {
                 TempData["ErrorMessage"] = "The requested command could not be found.";
                 return RedirectToAction("Index", "Home");
@@ -354,6 +365,12 @@ namespace FlorMoon.Controllers
 
             ViewBag.OrderId = id;
             return View(order);
+        }
+
+        private bool IsOwnOrder(Order order)
+        {
+            var user = _userService.GetCurrentUser();
+            return user != null && order.UserID == user.UserID;
         }
     }
 }

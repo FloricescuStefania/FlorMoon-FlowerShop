@@ -103,6 +103,7 @@ namespace FlorMoon.Controllers
         // --- ADD REVIEW ---
         [HttpPost]
         [Authorize]
+        [ValidateAntiForgeryToken]
         public IActionResult AddReview(int ProductID, int Rating, string Text)
         {
             if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
@@ -146,6 +147,7 @@ namespace FlorMoon.Controllers
         // --- EDIT REVIEW ---
         [HttpPost]
         [Authorize]
+        [ValidateAntiForgeryToken]
         public IActionResult EditReview(int ReviewID, int ProductID, int Rating, string Text)
         {
             if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
@@ -155,7 +157,7 @@ namespace FlorMoon.Controllers
             }
 
             var existingReview = _reviewService.GetReviewById(ReviewID);
-            if (existingReview != null)
+            if (existingReview != null && IsOwnReview(existingReview))
             {
                 existingReview.Rating = Rating;
                 existingReview.Text = Text;
@@ -167,6 +169,7 @@ namespace FlorMoon.Controllers
 
         [HttpPost]
         [Authorize]
+        [ValidateAntiForgeryToken]
         public IActionResult DeleteReview(int reviewId, int productId)
         {
             if (User.IsInRole("Admin"))
@@ -175,9 +178,19 @@ namespace FlorMoon.Controllers
                 return RedirectToAction("Product", new { id = productId });
             }
 
-            _reviewService.DeleteReview(reviewId);
-            TempData["SuccessMessage"] = "Your review has been deleted.";
+            var existingReview = _reviewService.GetReviewById(reviewId);
+            if (existingReview != null && IsOwnReview(existingReview))
+            {
+                _reviewService.DeleteReview(reviewId);
+                TempData["SuccessMessage"] = "Your review has been deleted.";
+            }
             return RedirectToAction("Product", new { id = productId });
+        }
+
+        private bool IsOwnReview(Review review)
+        {
+            var user = _userService.GetCurrentUser();
+            return user != null && review.UserID == user.UserID;
         }
     }
 }

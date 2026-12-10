@@ -59,29 +59,34 @@ namespace FlorMoon.Controllers
         // POST Admin/DeleteUser
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteUser(string userId)
+        public async Task<IActionResult> DeleteUser(int userId)
         {
             if (User.Identity?.Name != "admin@flormoon.com") return Forbid();
 
             try
             {
-                var identityUser = await _userManager.FindByIdAsync(userId);
-                if (identityUser == null)
+                // The Users page sends the profile ID; the login account is found by email
+                var profile = _userService.GetUserById(userId);
+                if (profile == null)
                 {
                     TempData["ErrorMessage"] = "User was not found.";
                     return RedirectToAction(nameof(Users));
                 }
 
-                if (identityUser.UserName == User.Identity.Name)
+                if (string.Equals(profile.Email, User.Identity.Name, StringComparison.OrdinalIgnoreCase))
                 {
                     TempData["ErrorMessage"] = "You cannot delete your own administrator account!";
                     return RedirectToAction(nameof(Users));
                 }
 
-                var result = await _userManager.DeleteAsync(identityUser);
+                var identityUser = await _userManager.FindByEmailAsync(profile.Email);
+                var result = identityUser == null
+                    ? IdentityResult.Success
+                    : await _userManager.DeleteAsync(identityUser);
 
                 if (result.Succeeded)
                 {
+                    _userService.DeleteUser(userId);
                     TempData["SuccessMessage"] = "User has been permanently deleted.";
                 }
                 else

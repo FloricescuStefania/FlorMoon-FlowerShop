@@ -78,7 +78,8 @@ namespace FlorMoon.Services
             {
                 newOrder.ShippingDetails = new ShippingDetail
                 {
-                    Address = order.ShippingDetails.Address
+                    Address = order.ShippingDetails.Address,
+                    PhoneNumber = order.ShippingDetails.PhoneNumber
                 };
             }
 

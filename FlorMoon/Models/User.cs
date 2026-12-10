@@ -15,8 +15,6 @@ namespace FlorMoon.Models
         [Required(ErrorMessage = "Email is required.")]
         public String Email { get; set; }
 
-        [Required(ErrorMessage = "Password is required.")]
-        public String Password { get; set; }
         public String PhoneNumber { get; set; }
         public String Address { get; set; }
         public string? ProfilePicturePath { get; set; }

@@ -90,7 +90,6 @@
                     @Html.AntiForgeryToken()
                     <input type="hidden" asp-for="UserID" />
                     <input type="hidden" asp-for="ProfilePicturePath" />
-                    <input type="hidden" asp-for="Password" />
 
                     <div class="field-grid">
                         <div class="field-group field-full mb-3">
@@ -132,7 +131,6 @@
 
                 <form asp-controller="Profile" asp-action="ChangePassword" method="post">
                     @Html.AntiForgeryToken()
-                    <input type="hidden" name="userId" value="@Model.UserID" />
 
                     <div class="field-grid">
                         <div class="field-group field-full mb-3">

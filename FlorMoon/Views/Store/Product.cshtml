@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = Model.ProductName;
     var imageName = Model.ImagePath ?? "";
-    if (!imageName.ToLower().EndsWith(".png") && !string.IsNullOrEmpty(imageName)) imageName += ".png";
+    if (!string.IsNullOrEmpty(imageName) && !System.IO.Path.HasExtension(imageName)) imageName += ".png";
     var imageUrl = Url.Content("~/Images/" + imageName);
 
     var currentUserId = ViewBag.CurrentUserID as int?;
@@ -72,7 +72,7 @@
                                 </div>
                                 <p class="mb-1">@review.Text</p>
 
-                                @if (User.Identity.IsAuthenticated && !User.IsInRole("Admin") && !User.IsInRole("ADMINISTRATOR") && User.Identity.Name != "admin@flormoon.com")
+                                @if (review.UserID == currentUserId && !User.IsInRole("Admin") && !User.IsInRole("ADMINISTRATOR") && User.Identity.Name != "admin@flormoon.com")
                                 {
                                     <div class="d-flex gap-3">
                                         <button class="btn btn-sm btn-link text-secondary p-0" onclick="toggleEdit(@review.ReviewID)">Edit</button>
