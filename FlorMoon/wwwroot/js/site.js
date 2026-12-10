@@ -83,6 +83,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // Open the Order History tab when the address ends with #orders-tab
+    if (window.location.hash === "#orders-tab") {
+        const ordersTabBtn = document.querySelector('a[href="#orders-tab"]');
+        if (ordersTabBtn) ordersTabBtn.click();
+    }
+
     const passError = document.querySelector("#password-tab .text-danger");
     if (passError && passError.innerText.trim() !== "") {
         const passTabBtn = document.querySelector('a[href="#password-tab"]');

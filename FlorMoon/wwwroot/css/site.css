@@ -719,6 +719,58 @@ footer {
         color: #fff;
     }
 
+/* ── Order History ── */
+.order-link {
+    color: var(--deep-rose);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .order-link:hover {
+        color: var(--mauve);
+        text-decoration: underline;
+    }
+
+/* Processing and Shipped use the default pink */
+.order-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: var(--soft-pink);
+    color: var(--deep-rose);
+}
+
+    .order-status.pending {
+        background: #fdf3e1;
+        color: #8a5d16;
+    }
+
+    .order-status.delivered {
+        background: #eaf3ec;
+        color: #3f7350;
+    }
+
+    .order-status.canceled {
+        background: #f9ecec;
+        color: #a3363d;
+    }
+
+.orders-empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--mid);
+    background: var(--soft-pink);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+    .orders-empty i {
+        font-size: 2.5rem;
+        color: var(--deep-rose);
+        margin-bottom: 1rem;
+    }
+
 /* ================= PRODUCTS MANAGEMENT ================= */
 .products-page {
     padding: 30px;

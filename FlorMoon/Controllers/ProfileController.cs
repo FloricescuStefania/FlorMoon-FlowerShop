@@ -13,15 +13,18 @@ namespace FlorMoon.Controllers
         private readonly IUserService _userService;
         private readonly SignInManager<IdentityUser> _signInManager;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly IOrderService _orderService;
 
         public ProfileController(
             IUserService userService,
             SignInManager<IdentityUser> signInManager,
-            UserManager<IdentityUser> userManager)
+            UserManager<IdentityUser> userManager,
+            IOrderService orderService)
         {
             _userService = userService;
             _signInManager = signInManager;
             _userManager = userManager;
+            _orderService = orderService;
         }
 
         public IActionResult Index()
@@ -53,7 +56,39 @@ namespace FlorMoon.Controllers
                     "/images/default-avatar.png";
             }
 
+            // Order history, newest first
+            ViewBag.Orders = _orderService.GetOrdersByUserID(customUser.UserID)
+                .OrderByDescending(o => o.OrderDate)
+                .ToList();
+
             return View("Profile", customUser);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CancelOrder(int orderId)
+        {
+            var currentUser = _userService.GetCurrentUser();
+            var order = _orderService.GetOrderById(orderId);
+
+            // Only the owner can cancel, and only while the order is still pending
+            if (currentUser == null || order == null || order.UserID != currentUser.UserID)
+            {
+                TempData["ProfileError"] = "The order was not found.";
+            }
+            else if (!string.Equals(order.Status, "Pending", StringComparison.OrdinalIgnoreCase))
+            {
+                TempData["ProfileError"] = "Only pending orders can be cancelled.";
+            }
+            else
+            {
+                order.Status = "Canceled";
+                _orderService.UpdateOrder(order);
+                TempData["ProfileSuccess"] = $"Order #{orderId} was cancelled.";
+            }
+
+            // Return to the Order History tab
+            return RedirectToAction(nameof(Index), null, null, "orders-tab");
         }
 
         [HttpPost]
