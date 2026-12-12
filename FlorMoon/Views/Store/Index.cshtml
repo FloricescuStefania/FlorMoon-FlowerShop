@@ -6,7 +6,7 @@
     <div class="row mb-5">
         <div class="col-md-3">
             <label class="form-label small text-muted text-uppercase catalog-filters-label">Category</label>
-            <select class="form-select border-0 shadow-sm catalog-select-custom" id="catFilter" onchange="filter()">
+            <select class="form-select border-0 shadow-sm catalog-select-custom" id="catFilter" data-filter-change>
                 <option value="">All Flowers</option>
                 @if (ViewBag.Categories != null)
                 {
@@ -22,7 +22,7 @@
 
         <div class="col-md-3">
             <label class="form-label small text-muted text-uppercase catalog-filters-label">Sort by Price</label>
-            <select class="form-select border-0 shadow-sm catalog-select-custom" id="sortFilter" onchange="filter()">
+            <select class="form-select border-0 shadow-sm catalog-select-custom" id="sortFilter" data-filter-change>
                 <option value="" selected="@(string.IsNullOrEmpty(ViewBag.CurrentSort) ? "selected" : null)">Default</option>
                 <option value="price_asc" selected="@(ViewBag.CurrentSort == "price_asc" ? "selected" : null)">Low to High</option>
                 <option value="price_desc" selected="@(ViewBag.CurrentSort == "price_desc" ? "selected" : null)">High to Low</option>
@@ -41,7 +41,7 @@
                             <img src="~/Images/@product.ImagePath"
                                  alt="@product.ProductName"
                                  class="product-img-style"
-                                 onerror="this.src='/Images/no-image.png';">
+                                 data-fallback="/Images/no-image.png">
                         </a>
 
                         @{

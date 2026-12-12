@@ -67,7 +67,7 @@
                 <li class="profile-nav-item logout">
                     <form asp-controller="Profile" asp-action="Logout" method="post" id="logoutForm">
                         @Html.AntiForgeryToken()
-                        <a href="javascript:void(0)" onclick="document.getElementById('logoutForm').submit()">
+                        <a href="#" data-submit-form="logoutForm">
                             <i class="fas fa-right-from-bracket"></i> Logout
                         </a>
                     </form>
@@ -200,7 +200,7 @@
                                         <td class="text-end">
                                             @if (isPending)
                                             {
-                                                <form asp-controller="Profile" asp-action="CancelOrder" method="post" onsubmit="return confirm('Are you sure you want to cancel order #@order.OrderID?');">
+                                                <form asp-controller="Profile" asp-action="CancelOrder" method="post" data-confirm="Are you sure you want to cancel order #@order.OrderID?">
                                                     <input type="hidden" name="orderId" value="@order.OrderID" />
                                                     <button type="submit" class="btn-action btn-delete">Cancel</button>
                                                 </form>
@@ -231,7 +231,3 @@
         </main>
     </div>
 </div>
-
-@section Scripts {
-    <script src="~/js/site.js"></script>
-}

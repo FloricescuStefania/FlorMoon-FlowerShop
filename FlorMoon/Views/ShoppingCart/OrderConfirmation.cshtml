@@ -36,7 +36,7 @@
                     <p class="text-muted mb-0 small">You can cancel your order now if you made a mistake.</p>
                 </div>
 
-                <form asp-controller="ShoppingCart" asp-action="CancelOrder" method="post" onsubmit="return confirm('Are you sure you want to cancel this order?');">
+                <form asp-controller="ShoppingCart" asp-action="CancelOrder" method="post" data-confirm="Are you sure you want to cancel this order?">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.OrderID" />
                     <button type="submit" class="btn btn-outline-danger px-4">

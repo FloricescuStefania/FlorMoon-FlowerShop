@@ -15,7 +15,7 @@
     <div class="container">
         <div class="row g-5 align-items-start">
             <div class="col-md-7 product-image-container">
-                <img src="@imageUrl" class="img-fluid" alt="@Model.ProductName" onerror="this.src='/Images/no-image.png';">
+                <img src="@imageUrl" class="img-fluid" alt="@Model.ProductName" data-fallback="/Images/no-image.png">
             </div>
 
             <div class="col-md-5">
@@ -75,9 +75,9 @@
                                 @if (review.UserID == currentUserId && !User.IsInRole("Admin") && !User.IsInRole("ADMINISTRATOR") && User.Identity.Name != "admin@flormoon.com")
                                 {
                                     <div class="d-flex gap-3">
-                                        <button class="btn btn-sm btn-link text-secondary p-0" onclick="toggleEdit(@review.ReviewID)">Edit</button>
+                                        <button class="btn btn-sm btn-link text-secondary p-0" data-toggle-edit="@review.ReviewID">Edit</button>
 
-                                        <form asp-controller="Store" asp-action="DeleteReview" method="post" onsubmit="return confirm('Delete this review?');">
+                                        <form asp-controller="Store" asp-action="DeleteReview" method="post" data-confirm="Delete this review?">
                                             <input type="hidden" name="reviewId" value="@review.ReviewID" />
                                             <input type="hidden" name="productId" value="@Model.ProductID" />
                                             <button type="submit" class="btn btn-sm btn-link text-danger p-0">Delete</button>
@@ -107,7 +107,7 @@
                                     </div>
 
                                     <button type="submit" class="btn btn-sm btn-success px-3">Save</button>
-                                    <button type="button" class="btn btn-sm btn-secondary" onclick="toggleEdit(@review.ReviewID)">Cancel</button>
+                                    <button type="button" class="btn btn-sm btn-secondary" data-toggle-edit="@review.ReviewID">Cancel</button>
                                 </form>
                             </div>
                         </div>
@@ -175,20 +175,3 @@
         </div>
     </div>
 </section>
-
-@section Scripts {
-    <script>
-        function toggleEdit(reviewId) {
-            var displayDiv = document.getElementById('display-review-' + reviewId);
-            var editDiv = document.getElementById('edit-form-' + reviewId);
-
-            if (editDiv.style.display === 'none') {
-                editDiv.style.display = 'block';
-                displayDiv.style.display = 'none';
-            } else {
-                editDiv.style.display = 'none';
-                displayDiv.style.display = 'block';
-            }
-        }
-    </script>
-}

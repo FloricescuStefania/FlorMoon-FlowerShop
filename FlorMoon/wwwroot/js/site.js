@@ -214,16 +214,38 @@ document.addEventListener("DOMContentLoaded", function () {
                     card.className = "wishlist-card-simple";
                     card.id = `guest-card-${product.productID}`;
 
-                    card.innerHTML = `
-                            <a href="/Store/Product/${product.productID}" class="product-info-link">
-                                <div class="image-container">
-                                    <img src="/Images/${product.imagePath || 'no-image.png'}" alt="${product.productName}" onerror="this.src='/Images/no-image.png';" />
-                                </div>
-                                <h5 class="product-name-wish">${product.productName}</h5>
-                                <p class="product-price-wish">${product.price.toFixed(2)} €</p>
-                            </a>
-                            <button type="button" class="btn-wishlist-remove" onclick="removeGuestItem(${product.productID})">Remove</button>
-                        `;
+                    const link = document.createElement("a");
+                    link.href = `/Store/Product/${product.productID}`;
+                    link.className = "product-info-link";
+
+                    const imageContainer = document.createElement("div");
+                    imageContainer.className = "image-container";
+                    const img = document.createElement("img");
+                    img.src = `/Images/${product.imagePath || 'no-image.png'}`;
+                    img.alt = product.productName;
+                    img.dataset.fallback = "/Images/no-image.png";
+                    setupImageFallback(img);
+                    imageContainer.appendChild(img);
+
+                    const name = document.createElement("h5");
+                    name.className = "product-name-wish";
+                    name.textContent = product.productName;
+
+                    const price = document.createElement("p");
+                    price.className = "product-price-wish";
+                    price.textContent = `${product.price.toFixed(2)} €`;
+
+                    link.append(imageContainer, name, price);
+
+                    const removeBtn = document.createElement("button");
+                    removeBtn.type = "button";
+                    removeBtn.className = "btn-wishlist-remove";
+                    removeBtn.textContent = "Remove";
+                    removeBtn.addEventListener("click", function () {
+                        removeGuestItem(product.productID);
+                    });
+
+                    card.append(link, removeBtn);
                     guestGrid.appendChild(card);
                 });
             })
@@ -244,3 +266,86 @@ function removeGuestItem(productId) {
         document.getElementById("guest-empty-state").style.display = "block";
     }
 }
+
+
+// --- HELPERS FOR ELEMENTS THAT USED INLINE HANDLERS ---
+
+// Image fallback: <img data-fallback="/Images/no-image.png">
+function setupImageFallback(img) {
+    const fallback = img.dataset.fallback;
+    if (!fallback) return;
+
+    const useFallback = function () {
+        if (!img.src.endsWith(fallback)) img.src = fallback;
+    };
+
+    img.addEventListener("error", useFallback);
+    if (img.complete && img.naturalWidth === 0) useFallback();
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("img[data-fallback]").forEach(setupImageFallback);
+
+    // Catalog filters: <select data-filter-change>
+    document.querySelectorAll("[data-filter-change]").forEach(el => {
+        el.addEventListener("change", filter);
+    });
+
+    // Submit a form from a link: <a data-submit-form="formId">
+    document.querySelectorAll("[data-submit-form]").forEach(link => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const form = document.getElementById(this.dataset.submitForm);
+            if (form) form.submit();
+        });
+    });
+
+    // Edit review: <button data-toggle-edit="reviewId">
+    document.querySelectorAll("[data-toggle-edit]").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const id = this.dataset.toggleEdit;
+            const displayDiv = document.getElementById("display-review-" + id);
+            const editDiv = document.getElementById("edit-form-" + id);
+            if (!displayDiv || !editDiv) return;
+
+            const opening = editDiv.style.display === "none";
+            editDiv.style.display = opening ? "block" : "none";
+            displayDiv.style.display = opening ? "none" : "block";
+        });
+    });
+});
+
+// Confirmation before submit: <form data-confirm="Are you sure?">
+document.addEventListener("submit", function (e) {
+    const message = e.target.dataset ? e.target.dataset.confirm : null;
+    if (message && !confirm(message)) {
+        e.preventDefault();
+    }
+});
+
+
+// --- CHECKOUT: fill / clear the address and phone from the saved profile data ---
+document.addEventListener("DOMContentLoaded", function () {
+    const checkbox = document.getElementById("useDefault");
+    const address = document.getElementById("Address");
+    const phone = document.getElementById("PhoneNumber");
+    if (!checkbox || !address || !phone) return;
+
+    checkbox.addEventListener("change", async function () {
+        if (!checkbox.checked) {
+            address.value = "";
+            phone.value = "";
+            return;
+        }
+
+        try {
+            const response = await fetch("/ShoppingCart/SavedData", { credentials: "same-origin" });
+            if (!response.ok) return;
+            const data = await response.json();
+            address.value = data.address;
+            phone.value = data.phone;
+        } catch (error) {
+            console.error("Error loading saved data:", error);
+        }
+    });
+});

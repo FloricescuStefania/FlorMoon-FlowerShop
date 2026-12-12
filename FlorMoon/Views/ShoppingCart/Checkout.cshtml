@@ -52,7 +52,7 @@
                 @if (savedData)
                 {
                     <div class="form-check mb-4">
-                        <input type="checkbox" class="form-check-input" id="useDefault" checked onchange="toggleDefaultData(this)">
+                        <input type="checkbox" class="form-check-input" id="useDefault" checked>
                         <label class="form-check-label" for="useDefault">Use the address and phone number from your account</label>
                     </div>
                 }
@@ -69,15 +69,4 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
-
-    <script>
-        const adresaSalvata = "@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(address))";
-        const telefonSalvat = "@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(phoneNumber))";
-
-        function toggleDefaultData(checkbox) {
-            const isChecked = checkbox.checked;
-            document.getElementById("Address").value = isChecked ? adresaSalvata : "";
-            document.getElementById("PhoneNumber").value = isChecked ? telefonSalvat : "";
-        }
-    </script>
 }

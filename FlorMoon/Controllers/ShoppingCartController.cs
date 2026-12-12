@@ -199,6 +199,32 @@ namespace FlorMoon.Controllers
             return View(shippingDetail);
         }
 
+        // Returns the address and phone saved in the profile
+        [Authorize]
+        [HttpGet]
+        public IActionResult SavedData()
+        {
+            var user = _userService.GetCurrentUser();
+            if (user == null)
+            {
+                return Unauthorized();
+            }
+
+            string address = user.Address ?? "";
+            if (address.Contains("user profile") || address.Contains("implicit missing") || address == "Not specified")
+            {
+                address = "";
+            }
+
+            string phoneNumber = user.PhoneNumber ?? "";
+            if (phoneNumber.Contains("user profile") || phoneNumber.Contains("implicit missing") || phoneNumber == "Not specified")
+            {
+                phoneNumber = "";
+            }
+
+            return Json(new { address, phone = phoneNumber });
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult Checkout(ShippingDetail shippingDetail)

@@ -28,7 +28,7 @@
                                     <img src="~/Images/@item.Products?.ImagePath"
                                          class="img-fluid cart-product-img"
                                          alt="@item.Products?.ProductName"
-                                         onerror="this.src='/Images/no-image.png';">
+                                         data-fallback="/Images/no-image.png">
                                 </div>
 
                                 <div class="col-6 col-md-7">
