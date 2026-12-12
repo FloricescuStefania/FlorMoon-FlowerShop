@@ -177,7 +177,7 @@ namespace FlorMoon.Controllers
             }
 
             string address = user.Address ?? "";
-            if (address.Contains("user profile") || address.Contains("implicit missing"))
+            if (address.Contains("user profile") || address.Contains("implicit missing") || address == "Not specified")
             {
                 address = "";
             }
@@ -299,7 +299,7 @@ namespace FlorMoon.Controllers
 
                 bool needsUpdate = false;
 
-                if (string.IsNullOrEmpty(user.Address) || user.Address.Contains("user profile") || user.Address.Contains("implicit missing"))
+                if (string.IsNullOrEmpty(user.Address) || user.Address.Contains("user profile") || user.Address.Contains("implicit missing") || user.Address == "Not specified")
                 {
                     user.Address = shippingDetail.Address.Trim();
                     needsUpdate = true;

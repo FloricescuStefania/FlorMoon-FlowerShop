@@ -57,9 +57,13 @@ namespace FlorMoon.Controllers
             }
 
             // Order history, newest first
-            ViewBag.Orders = _orderService.GetOrdersByUserID(customUser.UserID)
-                .OrderByDescending(o => o.OrderDate)
-                .ToList();
+            // The administrator does not place orders, so there is no history to show
+            ViewBag.ShowOrders = !User.IsInRole("Administrator");
+            ViewBag.Orders = ViewBag.ShowOrders
+                ? _orderService.GetOrdersByUserID(customUser.UserID)
+                    .OrderByDescending(o => o.OrderDate)
+                    .ToList()
+                : new List<Order>();
 
             return View("Profile", customUser);
         }
