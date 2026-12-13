@@ -274,30 +274,30 @@ namespace FlorMoon.Controllers
                 return View(shippingDetail);
             }
 
-            float totalCalculat = 0;
-            var orderItemsCurate = new List<OrderItem>();
+            float calculatedTotal = 0;
+            var cleanOrderItems = new List<OrderItem>();
 
             foreach (var item in cartItems)
             {
-                float pretProdus = item.Price;
+                float productPrice = item.Price;
 
                 if (item.Products != null)
                 {
-                    pretProdus = item.Products.Price;
+                    productPrice = item.Products.Price;
                 }
                 else
                 {
                     var p = _productService.GetProductById(item.productID);
-                    if (p != null) pretProdus = p.Price;
+                    if (p != null) productPrice = p.Price;
                 }
 
-                totalCalculat += pretProdus * item.Quantity;
+                calculatedTotal += productPrice * item.Quantity;
 
-                orderItemsCurate.Add(new OrderItem
+                cleanOrderItems.Add(new OrderItem
                 {
                     ProductID = item.productID,
                     Quantity = item.Quantity,
-                    Price = pretProdus
+                    Price = productPrice
                 });
             }
 
@@ -305,8 +305,8 @@ namespace FlorMoon.Controllers
             {
                 UserID = user.UserID,
                 Status = "Pending",
-                OrderPrice = totalCalculat,
-                OrderItems = orderItemsCurate,
+                OrderPrice = calculatedTotal,
+                OrderItems = cleanOrderItems,
                 OrderDate = DateTime.Now
             };
 
